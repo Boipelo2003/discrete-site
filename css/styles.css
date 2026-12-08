@@ -2310,3 +2310,10 @@ footer a[href^="mailto:"]:hover {
 .is-sold-out .bf-badge { display: none; }
 .bf-sale .is-sold-out [data-bf-now] { text-decoration: none; opacity: 1; }
 .bf-sale .is-sold-out [data-bf-now]::after { display: none; }
+
+/* --- Menu with six links: tighter on tablets / narrow laptop windows (769px to 1000px) so it never overflows --- */
+@media (min-width: 769px) and (max-width: 1000px) {
+    nav { padding-left: 18px; padding-right: 18px; }
+    .nav-links { gap: 14px; font-size: 11px; }
+    .nav-links a { letter-spacing: 0.02em; }
+}
