@@ -2,10 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="robots" content="noindex, follow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#000000">
-    <meta name="description" content="New stock is on the way. Browse DISCRETE T-shirts and accessories in the meantime.">
+    <meta name="description" content="The latest pieces added to the DISCRETE collection: the Fleur De Discrete Jacket and the Origin Jorts.">
     <title>New Arrivals | DISCRETE</title>
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
@@ -15,14 +14,14 @@
     <meta property="og:site_name" content="DISCRETE">
     <meta property="og:locale" content="en_ZA">
     <meta property="og:title" content="New Arrivals | DISCRETE">
-    <meta property="og:description" content="New stock is on the way. Browse DISCRETE T-shirts and accessories in the meantime.">
+    <meta property="og:description" content="The latest pieces added to the DISCRETE collection: the Fleur De Discrete Jacket and the Origin Jorts.">
     <meta property="og:url" content="https://www.discreteclothing.co.za/new-arrivals">
     <meta property="og:image" content="https://www.discreteclothing.co.za/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="New Arrivals | DISCRETE">
-    <meta name="twitter:description" content="New stock is on the way. Browse DISCRETE T-shirts and accessories in the meantime.">
+    <meta name="twitter:description" content="The latest pieces added to the DISCRETE collection: the Fleur De Discrete Jacket and the Origin Jorts.">
     <meta name="twitter:image" content="https://www.discreteclothing.co.za/og-image.jpg">
     <link rel="stylesheet" href="css/styles.css">
   <style>
@@ -92,7 +91,7 @@
     <!-- HERO -->
     <section class="manifesto">
         <h1>NEW ARRIVALS</h1>
-        <span>New stock is on the way.</span>
+        <span>Latest pieces added to the collection.</span>
     </section>
 
     <!-- PRODUCTS -->
@@ -103,13 +102,63 @@
         </div>
 
       <div class="product-grid">
-        <div class="na-empty" style="grid-column:1 / -1;text-align:center;padding:70px 20px 90px;max-width:560px;margin:0 auto">
-            <h2 style="font-size:22px;letter-spacing:.18em;margin:0 0 14px">NEW STOCK COMING SOON</h2>
-            <p style="margin:0 0 28px;line-height:1.7;color:#555">There is nothing new in the collection right now. Fresh pieces are on the way. Follow us on Instagram to be the first to see them.</p>
-            <a class="btn" href="t-shirts.html">SHOP T-SHIRTS</a>
-            <a class="btn" href="accessories.html" style="margin-left:8px">SHOP ACCESSORIES</a>
-            <p style="margin-top:24px"><a class="view-all-link" href="https://www.instagram.com/discrete_clothin" target="_blank" rel="noopener">FOLLOW ON INSTAGRAM →</a></p>
+            <!-- D20 -->
+    <div class="product-card" id="product-d20">
+        <div class="product-image product-image--gallery">
+            <img src="images/d20-front.webp" alt="Fleur De Discrete Jacket Front" class="is-active" loading="lazy">
+            <img src="images/d20-back.webp" alt="Fleur De Discrete Jacket Back" loading="lazy">
+            <span class="sale-badge">SALE</span>
         </div>
+        <div class="product-info">
+            <h3 class="product-title">D20 — Fleur De Discrete Jacket</h3>
+            <span class="product-price-wrap"><s class="product-was" aria-label="Was R1000">R1000</s><span class="product-price">R950</span></span>
+        </div>
+        <div class="product-actions">
+            <select id="size-d20" class="size-select" aria-label="Choose size">
+            <option value="" disabled selected>SIZE</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+            </select>
+            <div class="quantity-selector">
+                <button type="button" class="qty-btn qty-minus">−</button>
+                <span class="qty-value">1</span>
+                <button type="button" class="qty-btn qty-plus">+</button>
+            </div>
+            <button type="button" class="add-to-cart">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- D21 -->
+    <div class="product-card" id="product-d21">
+        <div class="product-image product-image--gallery">
+            <img src="images/d21-front.webp" alt="Origin Jorts Front" class="is-active" loading="lazy">
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">D21 — Origin Jorts</h3>
+            <span class="product-price">R550</span>
+        </div>
+        <div class="product-actions">
+            <select id="size-d21" class="size-select" aria-label="Choose size">
+            <option value="" disabled selected>SIZE</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+            </select>
+            <div class="quantity-selector">
+                <button type="button" class="qty-btn qty-minus">−</button>
+                <span class="qty-value">1</span>
+                <button type="button" class="qty-btn qty-plus">+</button>
+            </div>
+            <button type="button" class="add-to-cart">Add to Cart</button>
+        </div>
+    </div>
       </div>
    
 </section>
@@ -229,7 +278,7 @@
 (function () {
     try {
         var sku = (new URLSearchParams(location.search).get('find') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-        if (!sku) return;
+        if (!sku || sku === 'D20' || sku === 'D21') return;   // the products that are on this page stay here
         var page = (sku === 'D10' || sku === 'D11') ? 'accessories.html' : 't-shirts.html';
         location.replace(page + '?find=' + encodeURIComponent(sku));
     } catch (e) { /* stay on this page */ }
