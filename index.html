@@ -66,6 +66,7 @@
 .sf-na-card{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}
 .sf-na-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:#111}
 .sf-na-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.sf-na-grid--two{grid-template-columns:repeat(2,minmax(0,340px));justify-content:center}
 .sf-na-card:hover .sf-na-img img{transform:scale(1.05)}
 .sf-na-tag{position:absolute;top:10px;left:10px;padding:4px 9px;background:#fff;color:#000;font:700 10px 'Space Mono',monospace;letter-spacing:.14em}
 .sf-na-meta{display:flex;justify-content:space-between;gap:12px;font:400 12px/1.5 'Space Mono',monospace;letter-spacing:.04em}
@@ -224,7 +225,7 @@
         <div class="sf-cat-grid">
             <a class="sf-cat-card" href="new-arrivals.html">
                 <img src="images/look-01.webp" alt="New arrivals" loading="lazy">
-                <span class="sf-cat-label">NEW ARRIVALS <small>COMING SOON</small></span>
+                <span class="sf-cat-label">NEW ARRIVALS <small>→</small></span>
             </a>
             <a class="sf-cat-card" href="t-shirts.html">
                 <img src="images/d01-black-front.webp" alt="T-shirts" loading="lazy">
@@ -234,24 +235,37 @@
                 <img src="images/discrete-knitted-beanie.webp" alt="Accessories" loading="lazy">
                 <span class="sf-cat-label">ACCESSORIES <small>→</small></span>
             </a>
-            <a class="sf-cat-card sf-cat-card--soon" href="jackets.html">
-                <span class="sf-cat-label">JACKETS <small>COMING SOON</small></span>
+            <a class="sf-cat-card" href="jackets.html">
+                <img src="images/d20-front.webp" alt="Jackets" loading="lazy">
+                <span class="sf-cat-label">JACKETS <small>→</small></span>
             </a>
-            <a class="sf-cat-card sf-cat-card--soon" href="pants.html">
-                <span class="sf-cat-label">PANTS <small>COMING SOON</small></span>
+            <a class="sf-cat-card" href="pants.html">
+                <img src="images/d21-front.webp" alt="Pants" loading="lazy">
+                <span class="sf-cat-label">PANTS <small>→</small></span>
             </a>
         </div>
     </section>
 
     <!-- ========== NEW ARRIVALS SHOWCASE ==========
-         Empty for now: new stock is coming. When it arrives, put the product cards back inside a .sf-na-grid
-         (see NEW-ARRIVALS.md) and remove the sf-na-soon line. -->
+         Mirrors new-arrivals.html. Each card opens that page and highlights the product.
+         Keep these in step with the products on new-arrivals.html. -->
     <section class="products-section" id="new-arrivals">
         <div class="section-header">
             <h3>NEW ARRIVALS</h3>
             <a href="new-arrivals.html" class="view-all-link">VIEW ALL →</a>
         </div>
-        <p class="sf-na-soon" style="text-align:center;padding:36px 12px 20px;letter-spacing:.14em;font-size:13px">NEW STOCK COMING SOON</p>
+        <div class="sf-na-grid sf-na-grid--two">
+            <a class="sf-na-card" href="new-arrivals.html?find=D20">
+                <div class="sf-na-img"><img src="images/d20-front.webp" alt="D20 — Fleur De Discrete Jacket" loading="lazy"><span class="sf-na-tag">SALE</span></div>
+                <div class="sf-na-meta"><span>D20 — Fleur De Discrete Jacket</span><span><s style="opacity:.55;margin-right:6px">R1000</s>R950</span></div>
+                <span class="sf-na-cta">VIEW &amp; ADD →</span>
+            </a>
+            <a class="sf-na-card" href="new-arrivals.html?find=D21">
+                <div class="sf-na-img"><img src="images/d21-front.webp" alt="D21 — Origin Jorts" loading="lazy"><span class="sf-na-tag">NEW</span></div>
+                <div class="sf-na-meta"><span>D21 — Origin Jorts</span><span>R550</span></div>
+                <span class="sf-na-cta">VIEW &amp; ADD →</span>
+            </a>
+        </div>
     </section>
 
 
