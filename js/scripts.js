@@ -50,67 +50,86 @@ updateCartCount();
 })();
 
 (function () {
+    // Product picture gallery. Tap / click = next picture, swipe left or right on a phone, mouse over = second picture
+    // (laptops only), and small dots show which picture you are on. Works for any number of pictures.
     document.querySelectorAll('.product-image--gallery').forEach(gallery => {
         const imgs = [...gallery.querySelectorAll('img')];
         const card = gallery.closest('.product-card');
         const swatches = card ? [...card.querySelectorAll('.swatch')] : [];
 
         let activeColor = swatches[0]?.dataset.color || null;
-        let isShowingBack = false;
+        let idx = 0;
+        let dots = null;
+        let swipedAt = -1000;
 
-        function getPair(color) {
-            if (color) {
-                const pair = imgs.filter(img => img.dataset.color === color);
-                if (pair.length >= 2) return pair;
-                if (pair.length === 1) return [pair[0], pair[0]];   // colourway with a single photo
+        // the pictures of the chosen colour (or all of them when the product has no colours)
+        function getSet() {
+            if (activeColor) {
+                const own = imgs.filter(img => img.dataset.color === activeColor);
+                if (own.length) return own;
             }
-            return [imgs[0], imgs[1]];
+            return imgs;
         }
 
-        function showFront() {
-            const [front, back] = getPair(activeColor);
+        function drawDots(n) {
+            if (n < 2) { if (dots) dots.style.display = 'none'; return; }
+            if (!dots) {
+                dots = document.createElement('div');
+                dots.className = 'gallery-dots';
+                dots.setAttribute('aria-hidden', 'true');
+                gallery.appendChild(dots);
+            }
+            dots.style.display = '';
+            while (dots.children.length < n) dots.appendChild(document.createElement('i'));
+            while (dots.children.length > n) dots.removeChild(dots.lastChild);
+            [...dots.children].forEach((d, k) => d.classList.toggle('on', k === idx));
+        }
+
+        function show(i) {
+            const set = getSet();
+            if (!set.length) return;
+            idx = ((i % set.length) + set.length) % set.length;
             imgs.forEach(img => img.classList.remove('is-active', 'is-hover'));
-            if (front) front.classList.add('is-active');  // fades in
-            // back fades out automatically (opacity: 0)
+            set[idx].classList.add(idx === 0 ? 'is-active' : 'is-hover');
+            drawDots(set.length);
         }
 
-        function showBack() {
-            const [front, back] = getPair(activeColor);
-            imgs.forEach(img => img.classList.remove('is-active', 'is-hover'));
-            if (back) back.classList.add('is-hover');     // fades in
-            // front fades out automatically
-        }
-
-        // Init
-        showFront();
+        show(0);
         gallery.style.cursor = 'pointer';
 
-        // Click / tap toggle
-        gallery.addEventListener('click', () => {
-            if (imgs.length < 2) return;
-            isShowingBack = !isShowingBack;
-            isShowingBack ? showBack() : showFront();
+        // Click / tap: next picture (buttons inside the picture, like the heart, are left alone)
+        gallery.addEventListener('click', (e) => {
+            if (e.target.closest('button, a')) return;
+            if (performance.now() - swipedAt < 400) return;
+            if (getSet().length < 2) return;
+            show(idx + 1);
         });
 
-        // Desktop hover
-        gallery.addEventListener('mouseenter', () => {
-            isShowingBack = true;
-            showBack();
-        });
-        gallery.addEventListener('mouseleave', () => {
-            isShowingBack = false;
-            showFront();
-        });
+        // Laptop / mouse only: hovering shows the second picture. (A phone tap must not count as hovering.)
+        gallery.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && getSet().length > 1) show(1); });
+        gallery.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') show(0); });
 
-        // Swatch click
+        // Phone: swipe sideways
+        let x0 = null, y0 = 0;
+        gallery.addEventListener('touchstart', (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+        gallery.addEventListener('touchend', (e) => {
+            if (x0 === null) return;
+            const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+            x0 = null;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5 && getSet().length > 1) {
+                swipedAt = performance.now();
+                show(idx + (dx < 0 ? 1 : -1));
+            }
+        }, { passive: true });
+
+        // Colour dots: show that colour's pictures from the first one
         swatches.forEach(swatch => {
             swatch.addEventListener('click', (e) => {
                 e.stopPropagation();
                 activeColor = swatch.dataset.color;
                 swatches.forEach(s => s.classList.remove('active'));
                 swatch.classList.add('active');
-                isShowingBack = false;
-                showFront();
+                show(0);
             });
         });
     });
